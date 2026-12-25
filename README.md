@@ -2,7 +2,7 @@
 
 **Low-Frequency Amplifier with Automatic Gain Control (AGC)**
 
-Academic final-year project completed in 2025 at Université Echahid Cheikh Larbi Tebessi, Tébessa, Algeria.
+Academic final-year project completed during the 2024–2025 academic year at Université Echahid Cheikh Larbi Tebessi, Tébessa, Algeria.
 
 ## Project information
 
@@ -17,11 +17,11 @@ Academic final-year project completed in 2025 at Université Echahid Cheikh Larb
 
 ## Overview
 
-This project concerns the design and study of a low-frequency amplifier with automatic gain control (CAG/AGC). The available academic report, presentation, OrCAD Capture designs, and PSpice simulation artifacts are included in this repository.
+This project studies the design of a low-frequency amplifier incorporating an automatic gain control (CAG/AGC) circuit. The repository contains the original academic report and presentation, together with the selected native OrCAD Capture project and its schematic documentation.
 
-The intended control principle is to adjust amplifier gain automatically in response to changes in signal amplitude. Consult the original report for the project's full theoretical explanation and design discussion.
+The technical explanation, design assumptions, calculations, and conclusions should be taken from the original report. The schematic and simulation revisions have not all been independently validated against the report.
 
-## Repository contents
+## Repository structure
 
 ```text
 .
@@ -33,85 +33,59 @@ The intended control principle is to adjust amplifier gain automatically in resp
 │   ├── Presentation_PFE_2025.pdf
 │   └── Presentation_PFE_2025.pptx
 └── Design_Files/
-    ├── Schematic_Previews/
-    │   └── CAG_Schematic_from_MEMOIRE.png
-    └── Original_OrCAD_Archive/
-        ├── *.DSN
-        ├── *.OPJ
-        ├── *.PNG
-        ├── *.DBK
-        ├── *.DID
-        └── simulation1-PSpiceFiles/
-            └── SCHEMATIC1/
-                ├── SCHEMATIC1.net
-                └── simulation1/
-                    ├── simulation1.cir
-                    ├── simulation1.dat
-                    └── simulation outputs
+    ├── README.md
+    ├── OrCAD/
+    │   ├── memoire.dsn
+    │   └── memoire.opj
+    ├── Documentation/
+    │   └── PSpice_Schematic_Export.pdf
+    └── Schematic_Previews/
+        └── AGC_Final_Schematic.png
 ```
 
-### Documentation
+## Documents
 
 - [Final project report (PDF)](Documentation/Rapport_PFE_2025.pdf)
-- [Editable report (DOCX)](Documentation/Rapport_PFE_2025.docx)
+- [Editable project report (DOCX)](Documentation/Rapport_PFE_2025.docx)
 - [Project presentation (PDF)](Presentation/Presentation_PFE_2025.pdf)
 - [Editable presentation (PPTX)](Presentation/Presentation_PFE_2025.pptx)
 
-### Schematic preview
+## Selected design files
 
-![OrCAD schematic preview](Design_Files/Schematic_Previews/CAG_Schematic_from_MEMOIRE.png)
+The cleaned design folder keeps one OrCAD project/design pair:
 
-The preview is taken from `MEMOIRE.png` in the supplied OrCAD archive. The original image and native design files are retained in `Design_Files/Original_OrCAD_Archive/`.
+- `Design_Files/OrCAD/memoire.opj` — OrCAD Capture project.
+- `Design_Files/OrCAD/memoire.dsn` — associated schematic design.
+- `Design_Files/Schematic_Previews/AGC_Final_Schematic.png` — schematic preview.
+- `Design_Files/Documentation/PSpice_Schematic_Export.pdf` — schematic PDF export.
 
-## OrCAD and PSpice files
+See [Design_Files/README.md](Design_Files/README.md) for the comparison and rationale behind excluding earlier variants and backup files.
 
-The supplied archive contains multiple OrCAD Capture project/design variants, including:
+## Opening the OrCAD project
 
-- `MEMOIRE.DSN` and `memoire.opj`
-- `CAG.DSN` and `CAG.opj`
-- `CAG12.DSN` and `cag12.opj`
-- `AMPLI BF ET CAG.DSN` and its project file
-- `AMPLIFICATEURE BF ET CAG.DSN` and its project file
-- `SIMULATION1.DSN` and `simulation1.opj`
+1. Extract or clone the repository.
+2. Open `Design_Files/OrCAD/memoire.opj` in OrCAD Capture.
+3. If OrCAD cannot locate the design automatically, browse to the adjacent `memoire.dsn` file.
 
-The original directory structure of the second supplied ZIP is preserved under `Design_Files/Original_OrCAD_Archive/`. Keep the `.OPJ`, `.DSN`, and related simulation folders together when opening a project.
+The project metadata indicates OrCAD 24.1. The project has not been tested in a live OrCAD installation as part of preparing this repository.
 
-**Opening the project:** use OrCAD Capture (the source project metadata identifies OrCAD 24.1) and open a relevant `.OPJ` file from the extracted archive. The files have not been tested in a live OrCAD installation in this repository preparation process.
+## Technical scope and verification status
 
-## Important technical note: source variants
+The selected schematic preview visibly identifies an LM741 operational amplifier, a J2N3819 JFET, and 1N4148 diodes. These labels describe the preview; they do not establish that every value and connection has been cross-checked against the report or simulation.
 
-The recovered `MEMOIRE.png` schematic preview visibly labels an LM741 operational amplifier, a J2N3819 JFET, and 1N4148 diodes. Other project/report material may use different component references or values. These variants have not been reconciled. Do not treat one schematic image as proof that every project revision or the final report uses identical components.
+The available February 2025 `simulation1` output was excluded from this cleaned repository because its generated netlist describes a different circuit variant, including an AD648A amplifier. It should not be presented as simulation validation for the selected `memoire` design.
 
-The repository therefore preserves the source files and identifies their provenance rather than silently modifying or merging different revisions.
+## Project status
 
-## Simulation files
+- [x] Original report (PDF and DOCX) included.
+- [x] Original presentation (PDF and PPTX) included.
+- [x] Selected OrCAD project/design pair included.
+- [x] Schematic preview and PDF export included.
+- [x] Design-file selection documented.
+- [ ] Cross-check component references and values against the report.
+- [ ] Identify and add simulation results that correspond to this exact design revision.
+- [ ] Add PCB source/layout files if available.
 
-The supplied archive includes a generated PSpice netlist (`SCHEMATIC1.net`), circuit file (`simulation1.cir`), binary data (`simulation1.dat`), and output/log files. The `.CIR` file identifies itself as automatically generated and warns that later simulations may overwrite it.
+## Attribution and reuse
 
-The included `simulation1` artifacts should not yet be described as the validated final CAG simulation. Their netlist and output should be checked against the intended final schematic before presenting results as final project measurements.
-
-## Current status
-
-- [x] Final report (PDF and DOCX) added.
-- [x] Project presentation (PDF and PPTX) added.
-- [x] Original OrCAD Capture project/design files added.
-- [x] Schematic preview added.
-- [x] Available PSpice netlist, circuit, data, and output files added.
-- [ ] Confirm which `.OPJ` / `.DSN` revision is the final design.
-- [ ] Open and verify the native project in OrCAD Capture / PSpice.
-- [ ] Reconcile component references and values between report, presentation, and schematic.
-- [ ] Confirm which simulation results correspond to the final design.
-- [ ] Add PCB source/layout files if they exist.
-
-## Reproducibility and provenance
-
-The project files are preserved as supplied. No missing schematics, simulation results, component models, or PCB files have been fabricated. Original file names and directory relationships are retained in the archive folder.
-
-## License
-
-No reuse license has been specified. The academic report, presentation, and design files remain attributed to their original authors. Obtain permission before redistributing or reusing the work beyond applicable academic quotation and reference.
-
-
-## Design-file selection
-
-The primary design is the April 17, 2025 `memoire` OrCAD project. Earlier duplicate/empty-sheet attempts and the February `simulation1` experiment were excluded from the clean design folder after comparison. See [Design_Files/README.md](Design_Files/README.md) for the selection rationale and limitations. The original uploaded archive should be retained separately as a historical backup.
+This is a collaborative academic project. The original documents and design files are attributed to their authors. No open-source reuse license has been specified. Obtain the relevant authors' permission before redistributing or reusing the project materials beyond applicable academic quotation and reference.
